@@ -14,7 +14,7 @@ Link (cuando actives GitHub Pages): `https://snarvaezv.github.io/fiesta-lucia-20
 
 ## Hora
 Confirmada: **viernes 18 de diciembre, 8:00 p. m.** (`CONFIG.JORNADA = 'p. m.'`). Con eso se ajustan la invitación, la cuenta regresiva (hora de Bogotá), el botón de calendario y la tarjeta de `?tarjeta`.
-`tarjeta-whatsapp.png` ya es la versión de 8 p. m. Si la hora vuelve a cambiar: cambia `JORNADA`/`HORA`, reemplaza esa imagen, cambia el `?v=` del `og:image` y sube `VERSION` en `sw.js`.
+`tarjeta-whatsapp.png` ya es la versión de 8 p. m. Si la hora vuelve a cambiar: cambia `JORNADA`/`HORA`, reemplaza esa imagen, cambia el `?v=` del `og:image` y sube `VERSION` en `sw.js`. También cambia `DTSTART`/`DTEND` en `evento.ics` (van en hora UTC: 8:00 p. m. de Colombia = 01:00 del día siguiente).
 
 ## Publicar
 1. Repo: `snarvaezv/fiesta-lucia-2026`. Debe ser público para que GitHub Pages funcione (Settings → General → Change visibility).
@@ -30,3 +30,6 @@ Safari → abre el link → Compartir → Agregar a inicio.
 - Bebas Neue (Dharma Type) · SIL Open Font License 1.1 · `fonts/OFL-BebasNeue.txt`
 - Permanent Marker (Font Diner) · Apache 2.0 · `fonts/LICENSE-PermanentMarker.txt`
 - Logo: propiedad de Lucía & Co.
+
+## Agregar al calendario
+En el pase confirmado (solo si la persona va) y en "Cómo llegar" hay un botón "Agregar a mi calendario" con dos opciones: Google Calendar (enlace con la fecha, el lugar y el link de la invitación) y iPhone / Outlook (`evento.ics`, con aviso 2 horas antes). El evento va de 8:00 p. m. a 1:00 a. m.

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Lucia y Co//Fiesta 2026//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:fiesta-lucia-co-2026@snarvaezv.github.io
+DTSTAMP:20261214T190000Z
+DTSTART:20261219T010000Z
+DTEND:20261219T060000Z
+SUMMARY:Fiesta de fin de año Lucía & Co. · Fin de gira 2026
+LOCATION:Garage 56\, Vía Las Palmas – Aeropuerto\, sector El Cebadero (E
+ nvigado)
+GEO:6.17355;-75.4918456
+DESCRIPTION:Fiesta de fin de año de Lucía & Co.\nInvitación y mapa: http
+ s://snarvaezv.github.io/fiesta-lucia-2026/
+URL:https://snarvaezv.github.io/fiesta-lucia-2026/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Fiesta de fin de año Lucía & Co. en 2 horas
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

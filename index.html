@@ -115,6 +115,9 @@ button:active, .boton:active { transform: translateY(1px); }
 button:disabled { opacity: .55; }
 .primario { background: var(--amarillo); color: #111; border-color: var(--amarillo); font-size: 17px; letter-spacing: .02em; }
 .fantasma { background: transparent; }
+.cal-opciones { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cal-opciones .boton { font-size: 15px; }
+.cal-nota { grid-column: 1 / -1; margin: 0; font-size: 13px; color: var(--gris); text-align: center; }
 
 /* ---------- Formulario ---------- */
 form { background: var(--carbon); border: 1px solid var(--linea); border-radius: var(--radio); padding: 16px; }
@@ -227,7 +230,8 @@ canvas.tarjeta { width: 100%; height: auto; border-radius: 10px; display: block;
     <div class="botones">
       <a class="boton" id="btnMaps" target="_blank" rel="noopener">Abrir en Google Maps</a>
       <a class="boton" id="btnWaze" target="_blank" rel="noopener">Abrir en Waze</a>
-      <button type="button" class="ancho fantasma" id="btnCalendario">Agregar a mi calendario</button>
+      <button type="button" class="ancho fantasma" id="btnCalendario" aria-expanded="false" aria-controls="calOpcionesMapa">Agregar a mi calendario</button>
+      <div class="cal-opciones oculto" id="calOpcionesMapa"></div>
     </div>
   </section>
 
@@ -281,6 +285,8 @@ canvas.tarjeta { width: 100%; height: auto; border-radius: 10px; display: block;
     </article>
     <p class="estado-envio" id="estadoEnvio"></p>
     <div class="botones">
+      <button type="button" class="ancho primario" id="btnCalConf" aria-expanded="false" aria-controls="calOpcionesConf">Agregar a mi calendario</button>
+      <div class="cal-opciones oculto" id="calOpcionesConf"></div>
       <button type="button" class="ancho fantasma" id="btnCambiar">Cambiar mi respuesta</button>
     </div>
   </section>
@@ -362,7 +368,7 @@ const CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbxSdbRwZMqYRS8u3Fs0OSUparDRiUKaNN3lor0nrBBrp3qbbv5vD7iYg6uRQd-w0VRM/exec', // dirección /exec del Apps Script ('' = modo prueba)
   MUSICA: 'audio/rock-fin-de-gira.mp3', // riff original de esta invitación ('' = sin música)
   MUSICA_INTRO_SEG: 3.6,                 // al repetirse, salta el conteo inicial
-  VERSION: '1.4'
+  VERSION: '1.5'
 };
 
 /* ---------------- utilidades ---------------- */
@@ -465,21 +471,40 @@ function tic() {
   $('cuentaNota').textContent = horaConfirmada() ? 'para que arranque la fiesta' : 'para el viernes (la cuenta se ajusta cuando confirmemos la hora)';
 }
 
-/* ---------------- calendario (.ics) ---------------- */
-function descargarCalendario() {
-  if (!horaConfirmada()) return;
+/* ---------------- calendario ----------------
+   Dos caminos: Google Calendar (enlace) o el archivo evento.ics del repo
+   (iPhone lo abre directo en Calendario; Outlook y Android lo importan).
+   evento.ics tiene la hora fija: si la hora cambia, regenerarlo (ver README). */
+function urlInvitacion() { return location.origin + location.pathname; }
+function urlGoogleCalendar() {
   const ini = fechaInicio(), fin = new Date(ini.getTime() + CONFIG.DURACION_HORAS * 36e5);
   const f = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-  const ics = [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Lucia y Co//Fiesta 2026//ES', 'BEGIN:VEVENT',
-    'UID:fiesta-lucia-co-2026@luciayco', 'DTSTAMP:' + f(new Date()), 'DTSTART:' + f(ini), 'DTEND:' + f(fin),
-    'SUMMARY:Fiesta de fin de año Lucía & Co.', 'LOCATION:' + CONFIG.LUGAR + '\\, ' + CONFIG.DIRECCION.replace(/,/g, '\\,'),
-    'GEO:' + CONFIG.LAT + ';' + CONFIG.LNG, 'END:VEVENT', 'END:VCALENDAR'
-  ].join('\r\n');
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
-  a.download = 'fiesta-lucia-co.ics'; document.body.appendChild(a); a.click();
-  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  const q = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: 'Fiesta de fin de año Lucía & Co. · Fin de gira 2026',
+    dates: f(ini) + '/' + f(fin),
+    ctz: 'America/Bogota',
+    location: CONFIG.LUGAR + ', ' + CONFIG.DIRECCION,
+    details: 'Fiesta de fin de año de Lucía & Co.\nInvitación y mapa: ' + urlInvitacion()
+  });
+  return 'https://calendar.google.com/calendar/render?' + q.toString();
+}
+function alternarCalendario(btn, caja) {
+  if (!horaConfirmada()) return;
+  const abrir = caja.classList.contains('oculto');
+  if (abrir && !caja.childElementCount) {
+    const g = document.createElement('a');
+    g.className = 'boton'; g.target = '_blank'; g.rel = 'noopener'; g.href = urlGoogleCalendar();
+    g.textContent = 'Google Calendar';
+    const i = document.createElement('a');
+    i.className = 'boton'; i.href = 'evento.ics'; i.setAttribute('type', 'text/calendar');
+    i.textContent = 'iPhone / Outlook';
+    const n = document.createElement('p'); n.className = 'cal-nota';
+    n.textContent = 'Te avisa 2 horas antes. Elige el calendario que usas.';
+    caja.append(g, i, n);
+  }
+  caja.classList.toggle('oculto', !abrir);
+  btn.setAttribute('aria-expanded', abrir ? 'true' : 'false');
 }
 
 /* ---------------- conexión con el Apps Script ---------------- */
@@ -518,6 +543,8 @@ function mostrarConfirmado(r) {
   $('confDetalle').textContent = va ? (acomp ? `Con ${acomp} acompañante${acomp > 1 ? 's' : ''}` : 'Pase individual') + (r.cancion ? ` · Pidió: ${r.cancion}` : '') : 'No asiste';
   $('confHora').textContent = horaConfirmada() ? horaTexto() : CONFIG.HORA + ' (por confirmar)';
   $('confTalon').textContent = va ? `Admite ${1 + acomp}` : 'Sin pase';
+  $('btnCalConf').classList.toggle('oculto', !va || !horaConfirmada());
+  if (!va) { $('calOpcionesConf').classList.add('oculto'); $('btnCalConf').setAttribute('aria-expanded', 'false'); }
   const sello = $('confSello'); sello.textContent = va ? 'Confirmado' : 'No asiste'; sello.classList.toggle('ok', va);
   pintarEstadoEnvio(r);
 }
@@ -863,7 +890,8 @@ function iniciar() {
   document.querySelectorAll('input[name=asiste]').forEach(i => i.addEventListener('change', alternarAsiste));
   $('btnCambiar').onclick = cambiarRespuesta;
   $('btnCompartir').onclick = compartir;
-  $('btnCalendario').onclick = descargarCalendario;
+  $('btnCalendario').onclick = () => alternarCalendario($('btnCalendario'), $('calOpcionesMapa'));
+  $('btnCalConf').onclick = () => alternarCalendario($('btnCalConf'), $('calOpcionesConf'));
   const r = leerLocal(CLAVE_RSVP);
   if (r) { mostrarConfirmado(r); sincronizar(); }
   window.addEventListener('online', sincronizar);
