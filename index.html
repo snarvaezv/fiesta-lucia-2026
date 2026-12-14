@@ -164,13 +164,11 @@ canvas.tarjeta { width: 100%; height: auto; border-radius: 10px; display: block;
 /* ---------- Aviso flotante ---------- */
 #aviso { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--blanco); color: #111; padding: 12px 16px; border-radius: 12px; font-weight: 600; font-size: 15px; max-width: calc(100% - 32px); box-shadow: 0 10px 30px rgba(0,0,0,.5); z-index: 10; }
 
-/* ---------- Música (reproductor oficial de YouTube) ---------- */
-#btnMusica { position: fixed; left: calc(12px + env(safe-area-inset-left)); bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 9; min-height: 44px; border-radius: 99px; background: #111; border: 1px solid var(--amarillo); color: var(--blanco); font-size: 14px; padding: 8px 14px; box-shadow: 0 6px 20px rgba(0,0,0,.6); }
-#btnMusica b { color: var(--amarillo); }
-#reproductor { position: fixed; right: calc(12px + env(safe-area-inset-right)); bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 9; width: 200px; background: #111; border: 1px solid var(--linea); border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.6); }
-#reproductor iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; }
-#reproductor button { width: 100%; min-height: 44px; border: 0; border-radius: 0; font-size: 13px; background: #161616; }
-body.con-musica main { padding-bottom: 150px; }
+/* ---------- Música de fondo (riff original, sin derechos de terceros) ---------- */
+#btnSonido { position: fixed; left: calc(10px + env(safe-area-inset-left)); bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 9; width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 50%; background: rgba(17,17,17,.82); border: 1px solid var(--linea); color: var(--blanco); display: grid; place-items: center; opacity: .75; }
+#btnSonido svg { width: 20px; height: 20px; }
+.credito-musica { font-size: 12px; opacity: .55; margin-top: 4px; }
+#btnSonido.sonando { border-color: var(--amarillo); color: var(--amarillo); opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .neon { animation: none; } }
 </style>
 </head>
@@ -288,6 +286,7 @@ body.con-musica main { padding-bottom: 150px; }
   <footer>
     <button type="button" id="btnCompartir">Compartir invitación</button>
     <div>Lucía &amp; Co. · Supervisores técnicos</div>
+    <div class="credito-musica">Música: «Fin de gira», riff original de esta invitación (CC0).</div>
   </footer>
 </div>
 
@@ -336,8 +335,8 @@ body.con-musica main { padding-bottom: 150px; }
 
 </main>
 <div id="aviso" class="oculto" role="status"></div>
-<button type="button" id="btnMusica" class="oculto">▶ Dale play: <b id="musicaTitulo"></b></button>
-<div id="reproductor" class="oculto"></div>
+<button type="button" id="btnSonido" class="oculto" aria-label="Silenciar música" aria-pressed="false"></button>
+<audio id="musica" preload="none" playsinline></audio>
 
 <script>
 'use strict';
@@ -359,9 +358,9 @@ const CONFIG = {
   MAPS_URL: 'https://www.google.com/maps/place/Garage+56+Medellin/@6.17355,-75.4918456,17z',
   MAX_ACOMPANANTES: 1,          // 0 = sin acompañantes
   API_URL: 'https://script.google.com/macros/s/AKfycbxSdbRwZMqYRS8u3Fs0OSUparDRiUKaNN3lor0nrBBrp3qbbv5vD7iYg6uRQd-w0VRM/exec', // dirección /exec del Apps Script ('' = modo prueba)
-  MUSICA_YOUTUBE: 'pAgnJDJN4VA',   // video oficial de AC/DC en YouTube ('' = sin música)
-  MUSICA_TITULO: 'Back In Black · AC/DC',
-  VERSION: '1.1'
+  MUSICA: 'audio/rock-fin-de-gira.mp3', // riff original de esta invitación ('' = sin música)
+  MUSICA_INTRO_SEG: 3.6,                 // al repetirse, salta el conteo inicial
+  VERSION: '1.2'
 };
 
 /* ---------------- utilidades ---------------- */
@@ -793,24 +792,51 @@ async function prepararTarjeta() {
 }
 
 /* ---------------- música de fondo ----------------
-   Usa el reproductor oficial de YouTube (no se sube ninguna canción al repo).
-   El iPhone no deja sonar música sola: arranca cuando la persona toca el botón. */
+   Riff de rock original hecho para esta invitación (audio/LICENCIA.txt).
+   El iPhone no deja sonar audio solo: arranca con el primer toque en cualquier parte.
+   El botoncito redondo de abajo a la izquierda la silencia o la vuelve a prender. */
+const ICONO_SONIDO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const ICONO_MUDO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
 function prepararMusica() {
-  if (!CONFIG.MUSICA_YOUTUBE) return;
-  const btn = $('btnMusica'), rep = $('reproductor');
-  $('musicaTitulo').textContent = CONFIG.MUSICA_TITULO;
-  btn.classList.remove('oculto');
-  btn.onclick = () => {
-    rep.innerHTML = '';
-    const f = document.createElement('iframe');
-    f.title = 'Música: ' + CONFIG.MUSICA_TITULO;
-    f.allow = 'autoplay; encrypted-media; picture-in-picture';
-    f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(CONFIG.MUSICA_YOUTUBE)}?autoplay=1&playsinline=1&rel=0&modestbranding=1`;
-    const cerrar = document.createElement('button'); cerrar.type = 'button'; cerrar.textContent = '■ Apagar música';
-    cerrar.onclick = () => { rep.innerHTML = ''; rep.classList.add('oculto'); btn.classList.remove('oculto'); document.body.classList.remove('con-musica'); };
-    rep.append(f, cerrar);
-    rep.classList.remove('oculto'); btn.classList.add('oculto'); document.body.classList.add('con-musica');
+  if (!CONFIG.MUSICA) return;
+  const audio = $('musica'), btn = $('btnSonido');
+  const CLAVE = 'fiesta2026_sin_musica';
+  let mudo = localStorage.getItem(CLAVE) === '1';
+  let iniciada = false;
+  audio.src = CONFIG.MUSICA;
+  audio.volume = 0.45;
+  // al terminar vuelve a empezar después del conteo de entrada
+  audio.addEventListener('ended', () => { audio.currentTime = CONFIG.MUSICA_INTRO_SEG || 0; if (!mudo) audio.play().catch(() => {}); });
+  const pintar = () => {
+    const sonando = !mudo && iniciada && !audio.paused;
+    btn.innerHTML = mudo ? ICONO_MUDO : ICONO_SONIDO;
+    btn.classList.toggle('sonando', sonando);
+    btn.setAttribute('aria-pressed', mudo ? 'true' : 'false');
+    btn.setAttribute('aria-label', mudo ? 'Activar música' : 'Silenciar música');
   };
+  const sonar = () => { iniciada = true; audio.play().then(pintar).catch(pintar); };
+  audio.addEventListener('play', pintar); audio.addEventListener('pause', pintar);
+  btn.classList.remove('oculto'); pintar();
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    if (!iniciada && !mudo) { sonar(); return; } // si lo primero que tocan es el botón, prende la música
+    mudo = !mudo; localStorage.setItem(CLAVE, mudo ? '1' : '0');
+    if (mudo) audio.pause(); else sonar();
+    pintar();
+  });
+  // primer toque en cualquier parte de la invitación (el botón cuenta aparte)
+  const primerToque = e => {
+    if (btn.contains(e.target)) return;
+    document.removeEventListener('pointerdown', primerToque, true);
+    document.removeEventListener('keydown', primerToque, true);
+    if (!mudo) sonar();
+  };
+  document.addEventListener('pointerdown', primerToque, true);
+  document.addEventListener('keydown', primerToque, true);
+  // se calla si cambian de app y sigue al volver
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) audio.pause(); else if (iniciada && !mudo) audio.play().catch(() => {});
+  });
 }
 
 /* ---------------- arranque ---------------- */

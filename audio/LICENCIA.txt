@@ -1,0 +1,14 @@
+«Fin de gira» (audio/rock-fin-de-gira.mp3)
+
+Riff de rock original compuesto y sintetizado desde cero para la invitación
+"Fin de gira 2026" de Lucía & Co. No usa muestras, grabaciones ni melodías
+de terceros: todos los sonidos (batería, bajo y guitarra saturada) se generan
+con el programa audio/fuente/rock.js.
+
+Licencia: CC0 1.0 Universal (dominio público).
+https://creativecommons.org/publicdomain/zero/1.0/deed.es
+Se puede usar, copiar, modificar y publicar sin pedir permiso ni dar crédito.
+
+Para regenerarlo:
+  node audio/fuente/rock.js rock.wav
+  ffmpeg -i rock.wav -codec:a libmp3lame -b:a 128k audio/rock-fin-de-gira.mp3
