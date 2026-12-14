@@ -35,7 +35,7 @@
   --rojo: #e25a4a;
   --verde: #7fc97a;
   --radio: 14px;
-  --sombra-neon: drop-shadow(0 0 1px #fff) drop-shadow(0 0 6px rgba(255,255,255,.75)) drop-shadow(0 0 18px rgba(255,255,255,.35)) drop-shadow(0 0 34px rgba(227,162,26,.45));
+  --sombra-neon: drop-shadow(0 0 1px rgba(255,255,255,.9)) drop-shadow(0 0 5px rgba(255,255,255,.45)) drop-shadow(0 0 16px rgba(227,162,26,.35));
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -55,7 +55,7 @@ h1, h2, .bebas { font-family: 'Bebas', Impact, 'Arial Narrow', sans-serif; font-
 
 /* ---------- Portada ---------- */
 .portada { text-align: center; padding: 26px 0 8px; }
-.neon { width: min(78%, 360px); margin: 0 auto; display: block; filter: var(--sombra-neon); animation: parpadeo 7s infinite; }
+.neon { width: min(94%, 460px); height: auto; margin: 4px auto 0; display: block; filter: var(--sombra-neon); animation: parpadeo 7s infinite; }
 @keyframes parpadeo {
   0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; }
   20%, 24%, 55% { opacity: .55; }
@@ -164,6 +164,13 @@ canvas.tarjeta { width: 100%; height: auto; border-radius: 10px; display: block;
 /* ---------- Aviso flotante ---------- */
 #aviso { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--blanco); color: #111; padding: 12px 16px; border-radius: 12px; font-weight: 600; font-size: 15px; max-width: calc(100% - 32px); box-shadow: 0 10px 30px rgba(0,0,0,.5); z-index: 10; }
 
+/* ---------- Música (reproductor oficial de YouTube) ---------- */
+#btnMusica { position: fixed; left: calc(12px + env(safe-area-inset-left)); bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 9; min-height: 44px; border-radius: 99px; background: #111; border: 1px solid var(--amarillo); color: var(--blanco); font-size: 14px; padding: 8px 14px; box-shadow: 0 6px 20px rgba(0,0,0,.6); }
+#btnMusica b { color: var(--amarillo); }
+#reproductor { position: fixed; right: calc(12px + env(safe-area-inset-right)); bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 9; width: 200px; background: #111; border: 1px solid var(--linea); border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.6); }
+#reproductor iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; }
+#reproductor button { width: 100%; min-height: 44px; border: 0; border-radius: 0; font-size: 13px; background: #161616; }
+body.con-musica main { padding-bottom: 150px; }
 @media (prefers-reduced-motion: reduce) { .neon { animation: none; } }
 </style>
 </head>
@@ -329,6 +336,8 @@ canvas.tarjeta { width: 100%; height: auto; border-radius: 10px; display: block;
 
 </main>
 <div id="aviso" class="oculto" role="status"></div>
+<button type="button" id="btnMusica" class="oculto">▶ Dale play: <b id="musicaTitulo"></b></button>
+<div id="reproductor" class="oculto"></div>
 
 <script>
 'use strict';
@@ -349,8 +358,10 @@ const CONFIG = {
   LNG: -75.4918456,
   MAPS_URL: 'https://www.google.com/maps/place/Garage+56+Medellin/@6.17355,-75.4918456,17z',
   MAX_ACOMPANANTES: 1,          // 0 = sin acompañantes
-  API_URL: '',                  // ← pega aquí la dirección /exec del Apps Script (mientras esté vacía, la app funciona en modo prueba)
-  VERSION: '1.0'
+  API_URL: 'https://script.google.com/macros/s/AKfycbxSdbRwZMqYRS8u3Fs0OSUparDRiUKaNN3lor0nrBBrp3qbbv5vD7iYg6uRQd-w0VRM/exec', // dirección /exec del Apps Script ('' = modo prueba)
+  MUSICA_YOUTUBE: 'pAgnJDJN4VA',   // video oficial de AC/DC en YouTube ('' = sin música)
+  MUSICA_TITULO: 'Back In Black · AC/DC',
+  VERSION: '1.1'
 };
 
 /* ---------------- utilidades ---------------- */
@@ -781,6 +792,27 @@ async function prepararTarjeta() {
   };
 }
 
+/* ---------------- música de fondo ----------------
+   Usa el reproductor oficial de YouTube (no se sube ninguna canción al repo).
+   El iPhone no deja sonar música sola: arranca cuando la persona toca el botón. */
+function prepararMusica() {
+  if (!CONFIG.MUSICA_YOUTUBE) return;
+  const btn = $('btnMusica'), rep = $('reproductor');
+  $('musicaTitulo').textContent = CONFIG.MUSICA_TITULO;
+  btn.classList.remove('oculto');
+  btn.onclick = () => {
+    rep.innerHTML = '';
+    const f = document.createElement('iframe');
+    f.title = 'Música: ' + CONFIG.MUSICA_TITULO;
+    f.allow = 'autoplay; encrypted-media; picture-in-picture';
+    f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(CONFIG.MUSICA_YOUTUBE)}?autoplay=1&playsinline=1&rel=0&modestbranding=1`;
+    const cerrar = document.createElement('button'); cerrar.type = 'button'; cerrar.textContent = '■ Apagar música';
+    cerrar.onclick = () => { rep.innerHTML = ''; rep.classList.add('oculto'); btn.classList.remove('oculto'); document.body.classList.remove('con-musica'); };
+    rep.append(f, cerrar);
+    rep.classList.remove('oculto'); btn.classList.add('oculto'); document.body.classList.add('con-musica');
+  };
+}
+
 /* ---------------- arranque ---------------- */
 function iniciar() {
   const q = new URLSearchParams(location.search);
@@ -797,6 +829,7 @@ function iniciar() {
   }
   pintarDatos();
   prepararMapa();
+  prepararMusica();
   tic(); setInterval(tic, 1000);
   $('formRsvp').addEventListener('submit', enviarFormulario);
   document.querySelectorAll('input[name=asiste]').forEach(i => i.addEventListener('change', alternarAsiste));

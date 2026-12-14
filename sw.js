@@ -1,5 +1,5 @@
 // Guarda la invitación en el celular para que abra sin señal. Cambia VERSION cuando publiques cambios.
-const VERSION = 'fiesta-2026-1.0';
+const VERSION = 'fiesta-2026-1.1';
 const ARCHIVOS = ['./', './index.html', './manifest.webmanifest', './logo-blanco.png', './icon-180.png', './icon-192.png', './icon-512.png',
   './fonts/BebasNeue-Regular.ttf', './fonts/PermanentMarker-Regular.ttf'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting())); });

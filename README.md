@@ -9,6 +9,7 @@ Link (cuando actives GitHub Pages): `https://snarvaezv.github.io/fiesta-lucia-20
 - **Invitación**: fecha, hora, lugar, cuenta regresiva, mapa (Google Maps y Waze) y botón para agregar al calendario (aparece cuando la hora esté confirmada).
 - **Confirmación**: nombre, si va o no, acompañante y la canción que no puede faltar. Se guarda primero en el celular del invitado; si no hay señal se envía sola después. Si la persona cambia de planes, entra al mismo link y cambia su respuesta (se actualiza su misma fila, no se duplica).
 - **Lista de invitados**: `…/fiesta-lucia-2026/?admin` → pides la clave → cifras (confirmados, personas en total, no van), lista, "playlist de la noche" y descarga en CSV.
+- **Música**: botón "Dale play" con el video oficial de *Back In Black* (AC/DC) en YouTube. No se sube ninguna canción al repo; se cambia en `CONFIG.MUSICA_YOUTUBE` (vacío = sin música). El iPhone no deja que suene sola: arranca al tocar el botón.
 - **Tarjeta para WhatsApp**: `…/fiesta-lucia-2026/?tarjeta` → dibuja la tarjeta con los datos de CONFIG y deja compartirla o descargarla desde el iPhone.
 
 ## Cambiar la hora (lo único pendiente)
