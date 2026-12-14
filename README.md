@@ -12,13 +12,9 @@ Link (cuando actives GitHub Pages): `https://snarvaezv.github.io/fiesta-lucia-20
 - **Música**: «Fin de gira», un riff de rock original hecho para esta invitación (sin canciones de terceros; licencia CC0 en `audio/LICENCIA.txt`). Arranca con el primer toque en cualquier parte de la página, porque el iPhone no deja que suene sola, y el botoncito redondo de abajo a la izquierda la silencia. Para quitarla: `CONFIG.MUSICA = ''`.
 - **Tarjeta para WhatsApp**: `…/fiesta-lucia-2026/?tarjeta` → dibuja la tarjeta con los datos de CONFIG y deja compartirla o descargarla desde el iPhone.
 
-## Cambiar la hora (lo único pendiente)
-En `index.html`, dentro de `CONFIG`:
-```js
-JORNADA: '',   // ← escribe 'a. m.' o 'p. m.'
-```
-Con eso se actualizan la invitación, la cuenta regresiva, el botón de calendario y la tarjeta de `?tarjeta`.
-Luego reemplaza `tarjeta-whatsapp.png` por la versión con la hora (es la imagen que WhatsApp muestra al pegar el link) y sube `VERSION` en `sw.js`.
+## Hora
+Confirmada: **viernes 18 de diciembre, 8:00 p. m.** (`CONFIG.JORNADA = 'p. m.'`). Con eso se ajustan la invitación, la cuenta regresiva (hora de Bogotá), el botón de calendario y la tarjeta de `?tarjeta`.
+`tarjeta-whatsapp.png` ya es la versión de 8 p. m. Si la hora vuelve a cambiar: cambia `JORNADA`/`HORA`, reemplaza esa imagen, cambia el `?v=` del `og:image` y sube `VERSION` en `sw.js`.
 
 ## Publicar
 1. Repo: `snarvaezv/fiesta-lucia-2026`. Debe ser público para que GitHub Pages funcione (Settings → General → Change visibility).

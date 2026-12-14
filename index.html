@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fin de gira 2026 · Lucía &amp; Co.</title>
 <meta name="claude:search" content="Invitación digital tipo cartel de rock para la fiesta de fin de año de una empresa de supervisión técnica. Muestra el logo en neón, un pase de acceso con fecha, hora y lugar, cuenta regresiva, mapa y un formulario para confirmar asistencia. Fondo negro, letras blancas y acento amarillo quemado.">
-<meta name="description" content="Fiesta de fin de año de Lucía & Co. Confirma tu asistencia aquí.">
+<meta name="description" content="Fiesta de fin de año de Lucía & Co. Viernes 18 de diciembre, 8:00 p. m., Garage 56. Confirma tu asistencia aquí.">
 <meta name="theme-color" content="#0a0a0a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Fiesta L&amp;Co">
 <meta property="og:title" content="Fin de gira 2026 · Lucía & Co.">
-<meta property="og:description" content="Fiesta de fin de año. Viernes 18 de diciembre en Garage 56. Confirma tu asistencia.">
-<meta property="og:image" content="https://snarvaezv.github.io/fiesta-lucia-2026/tarjeta-whatsapp.png">
+<meta property="og:description" content="Fiesta de fin de año. Viernes 18 de diciembre, 8:00 p. m., en Garage 56. Confirma tu asistencia.">
+<meta property="og:image" content="https://snarvaezv.github.io/fiesta-lucia-2026/tarjeta-whatsapp.png?v=8pm">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
@@ -349,7 +349,7 @@ canvas.tarjeta { width: 100%; height: auto; border-radius: 10px; display: block;
 const CONFIG = {
   FECHA: '2026-12-18',          // año-mes-día
   HORA: '8:00',
-  JORNADA: '',                  // ← HORA POR CONFIRMAR: escribe 'a. m.' o 'p. m.' cuando la jefe confirme
+  JORNADA: 'p. m.',             // confirmada el 14 de diciembre: 8:00 p. m.
   DURACION_HORAS: 5,            // solo para el evento del calendario
   LUGAR: 'Garage 56',
   DIRECCION: 'Vía Las Palmas – Aeropuerto, sector El Cebadero (Envigado)',
@@ -360,7 +360,7 @@ const CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbxSdbRwZMqYRS8u3Fs0OSUparDRiUKaNN3lor0nrBBrp3qbbv5vD7iYg6uRQd-w0VRM/exec', // dirección /exec del Apps Script ('' = modo prueba)
   MUSICA: 'audio/rock-fin-de-gira.mp3', // riff original de esta invitación ('' = sin música)
   MUSICA_INTRO_SEG: 3.6,                 // al repetirse, salta el conteo inicial
-  VERSION: '1.2'
+  VERSION: '1.3'
 };
 
 /* ---------------- utilidades ---------------- */
