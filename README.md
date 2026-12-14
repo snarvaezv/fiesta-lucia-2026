@@ -20,8 +20,9 @@ Con eso se actualizan la invitación, la cuenta regresiva, el botón de calendar
 Luego reemplaza `tarjeta-whatsapp.png` por la versión con la hora (es la imagen que WhatsApp muestra al pegar el link) y sube `VERSION` en `sw.js`.
 
 ## Publicar
-1. Crea el repo público `fiesta-lucia-2026` en GitHub y sube todos los archivos **menos** la carpeta `apps-script/` (ese código va en Google).
+1. Repo: `snarvaezv/fiesta-lucia-2026`. Debe ser público para que GitHub Pages funcione (Settings → General → Change visibility).
 2. Settings → Pages → Branch `main` / carpeta raíz → Save.
+   `apps-script/Code.gs` está en el repo sin clave; la clave real solo se escribe en Google.
 3. Backend: sigue los pasos que están al inicio de `apps-script/Code.gs` y pega la dirección `/exec` en `CONFIG.API_URL`.
 4. Mientras `API_URL` esté vacío, la app funciona en **modo prueba**: guarda la respuesta solo en ese celular y lo avisa en pantalla.
 
