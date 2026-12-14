@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fin de gira 2026 · Lucía &amp; Co.</title>
+<meta name="claude:search" content="Invitación digital tipo cartel de rock para la fiesta de fin de año de una empresa de supervisión técnica. Muestra el logo en neón, un pase de acceso con fecha, hora y lugar, cuenta regresiva, mapa y un formulario para confirmar asistencia. Fondo negro, letras blancas y acento amarillo quemado.">
+<meta name="description" content="Fiesta de fin de año de Lucía & Co. Confirma tu asistencia aquí.">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fiesta L&amp;Co">
+<meta property="og:title" content="Fin de gira 2026 · Lucía & Co.">
+<meta property="og:description" content="Fiesta de fin de año. Viernes 18 de diciembre en Garage 56. Confirma tu asistencia.">
+<meta property="og:image" content="https://snarvaezv.github.io/fiesta-lucia-2026/tarjeta-whatsapp.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+/* Tipografías incluidas en el repo (licencias en el README) */
+@font-face { font-family: 'Bebas'; src: url('fonts/BebasNeue-Regular.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Marker'; src: url('fonts/PermanentMarker-Regular.ttf') format('truetype'); font-display: swap; }
+
+:root {
+  --negro: #0a0a0a;
+  --carbon: #141414;
+  --carbon-2: #1c1c1c;
+  --linea: #2c2c2c;
+  --blanco: #f4f2ed;
+  --gris: #a19e97;
+  --gris-osc: #6d6a64;
+  --amarillo: #e3a21a;       /* amarillo quemado: acento de la marca */
+  --amarillo-osc: #a9740b;
+  --rojo: #e25a4a;
+  --verde: #7fc97a;
+  --radio: 14px;
+  --sombra-neon: drop-shadow(0 0 1px #fff) drop-shadow(0 0 6px rgba(255,255,255,.75)) drop-shadow(0 0 18px rgba(255,255,255,.35)) drop-shadow(0 0 34px rgba(227,162,26,.45));
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--negro); color: var(--blanco);
+  font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  min-height: 100vh;
+  background-image:
+    radial-gradient(ellipse 80% 55% at 50% -8%, rgba(255,255,255,.13), transparent 62%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+main { max-width: 560px; margin: 0 auto; padding: 18px 18px 40px; }
+h1, h2, .bebas { font-family: 'Bebas', Impact, 'Arial Narrow', sans-serif; font-weight: 400; letter-spacing: .02em; }
+.marker { font-family: 'Marker', 'Comic Sans MS', cursive; }
+.oculto { display: none !important; }
+
+/* ---------- Portada ---------- */
+.portada { text-align: center; padding: 26px 0 8px; }
+.neon { width: min(78%, 360px); margin: 0 auto; display: block; filter: var(--sombra-neon); animation: parpadeo 7s infinite; }
+@keyframes parpadeo {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; }
+  20%, 24%, 55% { opacity: .55; }
+}
+.presenta { color: var(--gris); letter-spacing: .5em; font-size: 12px; text-transform: uppercase; margin: 14px 0 0; padding-left: .5em; }
+h1.titulo { font-size: clamp(84px, 27vw, 150px); line-height: .82; margin: 10px 0 0; color: var(--blanco); text-shadow: 0 0 1px #fff; }
+h1.titulo span { display: block; }
+.subtitulo { color: var(--amarillo); font-size: clamp(24px, 7.4vw, 34px); transform: rotate(-4deg); margin: 8px 0 0; }
+.lema { color: var(--gris); margin: 18px auto 0; max-width: 30ch; font-size: 15px; }
+
+/* ---------- Cinta de obra ---------- */
+.cinta { margin: 26px -40px 6px; transform: rotate(-3deg); background: repeating-linear-gradient(-45deg, var(--amarillo) 0 18px, #111 18px 36px); padding: 5px 0; box-shadow: 0 6px 18px rgba(0,0,0,.5); }
+.cinta div { background: var(--amarillo); color: #111; font-family: 'Bebas', Impact, sans-serif; font-size: 20px; letter-spacing: .2em; white-space: nowrap; overflow: hidden; padding: 3px 0; text-align: center; }
+
+/* ---------- Pase (tiquete) ---------- */
+.pase { margin-top: 24px; display: grid; grid-template-columns: 1fr 74px; background: var(--blanco); color: #111; border-radius: var(--radio); position: relative; overflow: hidden; }
+.pase::before, .pase::after { content: ""; position: absolute; right: 64px; width: 20px; height: 20px; background: var(--negro); border-radius: 50%; }
+.pase::before { top: -10px; } .pase::after { bottom: -10px; }
+.pase-cuerpo { padding: 16px 16px 14px; border-right: 2px dashed #bdbab3; }
+.pase-etq { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #6b6862; }
+.pase-fila { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+.pase-dato { font-family: 'Bebas', Impact, sans-serif; font-size: 34px; line-height: .95; }
+.pase-dato small { display: block; font-size: 17px; color: #6b6862; letter-spacing: .04em; }
+.pendiente { display: inline-block; font-family: -apple-system, sans-serif; font-size: 12px; font-weight: 700; background: var(--amarillo); color: #111; border-radius: 99px; padding: 2px 8px; letter-spacing: .02em; vertical-align: middle; }
+.pase-lugar { margin-top: 12px; }
+.pase-lugar .pase-dato { font-size: 40px; }
+.pase-dir { font-size: 13px; color: #55524d; margin-top: 2px; }
+.pase-talon { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 10px 0; }
+.pase-talon .vertical { writing-mode: vertical-rl; transform: rotate(180deg); font-family: 'Bebas', Impact, sans-serif; font-size: 20px; letter-spacing: .22em; }
+.barras { width: 34px; height: 86px; background: repeating-linear-gradient(0deg, #111 0 2px, transparent 2px 4px, #111 4px 7px, transparent 7px 9px, #111 9px 10px, transparent 10px 13px); }
+
+/* ---------- Cuenta regresiva ---------- */
+.cuenta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 18px; text-align: center; }
+.cuenta div { background: var(--carbon); border: 1px solid var(--linea); border-radius: 12px; padding: 10px 0 8px; }
+.cuenta b { display: block; font-family: 'Bebas', Impact, sans-serif; font-weight: 400; font-size: 40px; line-height: 1; color: var(--blanco); }
+.cuenta span { font-size: 12px; color: var(--gris); text-transform: uppercase; letter-spacing: .12em; }
+.cuenta-nota { text-align: center; color: var(--gris); font-size: 13px; margin-top: 8px; }
+
+/* ---------- Bloques ---------- */
+section.bloque { margin-top: 34px; }
+h2 { font-size: 40px; margin: 0 0 4px; line-height: 1; }
+h2 em { font-style: normal; color: var(--amarillo); }
+.bajada { color: var(--gris); margin: 0 0 14px; font-size: 15px; }
+.mapa { position: relative; border-radius: var(--radio); overflow: hidden; border: 1px solid var(--linea); background: var(--carbon); aspect-ratio: 4 / 3; }
+.mapa-respaldo { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--gris); font-size: 13px; background: repeating-linear-gradient(0deg, transparent 0 39px, #1d1d1d 39px 40px), repeating-linear-gradient(90deg, transparent 0 39px, #1d1d1d 39px 40px); }
+.mapa-respaldo b { font-size: 30px; font-weight: 400; color: var(--blanco); }
+.mapa iframe { position: relative; z-index: 1; width: 100%; height: 100%; border: 0; filter: grayscale(1) invert(.9) contrast(.95) brightness(.95); }
+.mapa .pin { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -100%); pointer-events: none; width: 34px; height: 34px; }
+.botones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.botones .ancho { grid-column: 1 / -1; }
+
+button, .boton {
+  -webkit-appearance: none; appearance: none; font: inherit; font-weight: 700; min-height: 48px; border-radius: 12px; border: 1px solid var(--linea);
+  background: var(--carbon-2); color: var(--blanco); padding: 12px 14px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; cursor: pointer; text-align: center;
+}
+button:active, .boton:active { transform: translateY(1px); }
+button:disabled { opacity: .55; }
+.primario { background: var(--amarillo); color: #111; border-color: var(--amarillo); font-size: 17px; letter-spacing: .02em; }
+.fantasma { background: transparent; }
+
+/* ---------- Formulario ---------- */
+form { background: var(--carbon); border: 1px solid var(--linea); border-radius: var(--radio); padding: 16px; }
+label { display: block; font-size: 14px; color: var(--gris); margin: 14px 0 6px; }
+label:first-child { margin-top: 0; }
+input[type=text], input[type=password], select {
+  width: 100%; min-height: 48px; font: inherit; font-size: 17px; color: var(--blanco); background: #0f0f0f; border: 1px solid var(--linea); border-radius: 10px; padding: 10px 12px;
+}
+input:focus, select:focus { outline: 2px solid var(--amarillo); outline-offset: 1px; }
+.opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.opciones input { position: absolute; opacity: 0; pointer-events: none; }
+.opciones label { margin: 0; min-height: 56px; border: 1px solid var(--linea); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--blanco); font-weight: 700; background: #0f0f0f; text-align: center; padding: 8px; cursor: pointer; }
+.opciones input:checked + label { background: var(--blanco); color: #111; border-color: var(--blanco); }
+.opciones input:focus-visible + label { outline: 2px solid var(--amarillo); }
+.trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-nota { font-size: 13px; color: var(--gris-osc); margin: 12px 0 0; }
+#btnConfirmar { width: 100%; margin-top: 18px; }
+
+/* ---------- Pase confirmado ---------- */
+.confirmado { text-align: center; }
+.confirmado .pase { text-align: left; }
+.sello { display: inline-block; border: 3px solid var(--rojo); color: var(--rojo); font-family: 'Bebas', Impact, sans-serif; font-size: 24px; letter-spacing: .12em; padding: 2px 10px; transform: rotate(-8deg); border-radius: 6px; position: absolute; right: 86px; top: 14px; opacity: .9; }
+.sello.ok { border-color: #2f8a3b; color: #2f8a3b; }
+.estado-envio { font-size: 13px; margin-top: 10px; color: var(--gris); }
+.estado-envio.alerta { color: var(--amarillo); }
+
+/* ---------- Pie ---------- */
+footer { text-align: center; color: var(--gris-osc); font-size: 13px; margin-top: 40px; }
+footer button { margin-bottom: 14px; width: 100%; }
+
+/* ---------- Admin y tarjeta ---------- */
+.panel { background: var(--carbon); border: 1px solid var(--linea); border-radius: var(--radio); padding: 16px; margin-top: 16px; }
+.cifras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+.cifras div { background: #0f0f0f; border: 1px solid var(--linea); border-radius: 10px; padding: 10px 4px; }
+.cifras b { display: block; font-family: 'Bebas', Impact, sans-serif; font-weight: 400; font-size: 38px; line-height: 1; }
+.cifras span { font-size: 12px; color: var(--gris); }
+.lista { margin-top: 14px; }
+.invitado { border-top: 1px solid var(--linea); padding: 10px 0; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; }
+.invitado b { font-weight: 700; }
+.invitado .det { grid-column: 1 / -1; font-size: 13px; color: var(--gris); }
+.chip { font-size: 12px; font-weight: 700; border-radius: 99px; padding: 2px 8px; align-self: start; }
+.chip.si { background: #1e3a1f; color: var(--verde); }
+.chip.no { background: #3d1c18; color: #f29a8f; }
+.playlist li { margin: 4px 0; }
+canvas.tarjeta { width: 100%; height: auto; border-radius: 10px; display: block; border: 1px solid var(--linea); }
+
+/* ---------- Aviso flotante ---------- */
+#aviso { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--blanco); color: #111; padding: 12px 16px; border-radius: 12px; font-weight: 600; font-size: 15px; max-width: calc(100% - 32px); box-shadow: 0 10px 30px rgba(0,0,0,.5); z-index: 10; }
+
+@media (prefers-reduced-motion: reduce) { .neon { animation: none; } }
+</style>
+</head>
+<body>
+<main>
+
+<!-- =================== INVITACIÓN =================== -->
+<div id="vistaInvitacion">
+  <header class="portada">
+    <img class="neon" src="logo-blanco.png" alt="Lucía &amp; Co. Supervisores técnicos" width="984" height="346">
+    <p class="presenta">presenta</p>
+    <h1 class="titulo"><span>Fin de</span><span>gira</span></h1>
+    <p class="subtitulo marker">Fiesta de fin de año 2026</p>
+    <p class="lema">Un año entero supervisando obra. Ahora le subimos el volumen.</p>
+  </header>
+
+  <div class="cinta" aria-hidden="true"><div>Acceso total · Equipo Lucía &amp; Co. · Acceso total · Equipo Lucía &amp; Co. · Acceso total</div></div>
+
+  <article class="pase" aria-label="Datos de la fiesta">
+    <div class="pase-cuerpo">
+      <div class="pase-etq">Pase de acceso · Fin de gira 2026</div>
+      <div class="pase-fila">
+        <div><div class="pase-dato" id="txtFecha">Viernes<small>18 de diciembre</small></div></div>
+        <div><div class="pase-dato" id="txtHora">8:00</div></div>
+      </div>
+      <div class="pase-lugar">
+        <div class="pase-dato" id="txtLugar">Garage 56</div>
+        <div class="pase-dir" id="txtDir"></div>
+      </div>
+    </div>
+    <div class="pase-talon" aria-hidden="true">
+      <div class="barras"></div>
+      <div class="vertical">Admite 1</div>
+    </div>
+  </article>
+
+  <div class="cuenta" id="cuenta" aria-live="off">
+    <div><b id="cDias">--</b><span>días</span></div>
+    <div><b id="cHoras">--</b><span>horas</span></div>
+    <div><b id="cMin">--</b><span>min</span></div>
+    <div><b id="cSeg">--</b><span>seg</span></div>
+  </div>
+  <p class="cuenta-nota" id="cuentaNota"></p>
+
+  <section class="bloque" id="ubicacion">
+    <h2>Cómo <em>llegar</em></h2>
+    <p class="bajada" id="txtDir2"></p>
+    <div class="mapa" id="mapa">
+      <div class="mapa-respaldo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="44" height="44"><path fill="#e3a21a" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        <b class="bebas" id="txtLugarMapa">Garage 56</b><span>Toca un botón de abajo para abrir el mapa</span>
+      </div>
+    </div>
+    <div class="botones">
+      <a class="boton" id="btnMaps" target="_blank" rel="noopener">Abrir en Google Maps</a>
+      <a class="boton" id="btnWaze" target="_blank" rel="noopener">Abrir en Waze</a>
+      <button type="button" class="ancho fantasma" id="btnCalendario">Agregar a mi calendario</button>
+    </div>
+  </section>
+
+  <!-- Formulario de confirmación -->
+  <section class="bloque" id="bloqueForm">
+    <h2>¿Te subes al <em>escenario</em>?</h2>
+    <p class="bajada">Confírmanos para separar tu puesto.</p>
+    <form id="formRsvp" novalidate autocomplete="on">
+      <label for="fNombre">Tu nombre y apellido</label>
+      <input type="text" id="fNombre" name="nombre" maxlength="60" autocomplete="name" required placeholder="Ej.: Ana María Gómez">
+
+      <label>¿Vas a ir?</label>
+      <div class="opciones" role="radiogroup">
+        <input type="radio" name="asiste" id="aSi" value="Sí" checked><label for="aSi">¡Ahí estaré!</label>
+        <input type="radio" name="asiste" id="aNo" value="No"><label for="aNo">Esta vez no puedo</label>
+      </div>
+
+      <div id="grupoAcomp">
+        <label for="fAcomp">¿Llevas acompañante?</label>
+        <select id="fAcomp" name="acompanantes"></select>
+      </div>
+
+      <div id="grupoCancion">
+        <label for="fCancion">La canción que no puede faltar (opcional)</label>
+        <input type="text" id="fCancion" name="cancion" maxlength="80" placeholder="Ej.: Back in Black · AC/DC">
+      </div>
+
+      <div class="trampa" aria-hidden="true"><label for="fWeb">No llenar</label><input type="text" id="fWeb" tabindex="-1" autocomplete="off"></div>
+
+      <button type="submit" class="primario" id="btnConfirmar">Confirmar mi pase</button>
+      <p class="form-nota">Tu respuesta queda guardada en este celular. Si cambias de planes, entra al mismo link y la cambias.</p>
+    </form>
+  </section>
+
+  <!-- Pase confirmado -->
+  <section class="bloque confirmado oculto" id="bloqueConfirmado">
+    <h2 id="confTitulo">Pase <em>confirmado</em></h2>
+    <p class="bajada" id="confBajada"></p>
+    <article class="pase">
+      <div class="pase-cuerpo">
+        <div class="pase-etq">Pase nominal · Fin de gira 2026</div>
+        <div class="pase-dato" style="font-size:40px;margin-top:8px" id="confNombre"></div>
+        <div class="pase-dir" id="confDetalle"></div>
+        <div class="pase-fila">
+          <div><div class="pase-dato" style="font-size:26px">Vie 18 dic</div></div>
+          <div><div class="pase-dato" style="font-size:26px" id="confHora"></div></div>
+        </div>
+      </div>
+      <div class="pase-talon" aria-hidden="true"><div class="barras"></div><div class="vertical" id="confTalon">Admite 1</div></div>
+      <div class="sello ok" id="confSello">Confirmado</div>
+    </article>
+    <p class="estado-envio" id="estadoEnvio"></p>
+    <div class="botones">
+      <button type="button" class="ancho fantasma" id="btnCambiar">Cambiar mi respuesta</button>
+    </div>
+  </section>
+
+  <footer>
+    <button type="button" id="btnCompartir">Compartir invitación</button>
+    <div>Lucía &amp; Co. · Supervisores técnicos</div>
+  </footer>
+</div>
+
+<!-- =================== ADMINISTRACIÓN (?admin) =================== -->
+<div id="vistaAdmin" class="oculto">
+  <h2 style="margin-top:10px">Lista de <em>invitados</em></h2>
+  <p class="bajada">Solo para quien organiza. La clave es la que pusiste en el Apps Script.</p>
+  <div class="panel" id="adminLogin">
+    <label for="aClave">Clave de organizador</label>
+    <input type="password" id="aClave" autocomplete="current-password">
+    <button type="button" class="primario" id="btnVerLista" style="width:100%;margin-top:14px">Ver confirmaciones</button>
+  </div>
+  <div id="adminDatos" class="oculto">
+    <div class="panel">
+      <div class="cifras">
+        <div><b id="nVan">0</b><span>confirmaron</span></div>
+        <div><b id="nPersonas">0</b><span>personas en total</span></div>
+        <div><b id="nNoVan">0</b><span>no van</span></div>
+      </div>
+      <div class="lista" id="listaInvitados"></div>
+    </div>
+    <div class="panel">
+      <h2 style="font-size:30px">Playlist de la <em>noche</em></h2>
+      <ol class="playlist" id="listaCanciones"></ol>
+    </div>
+    <div class="botones">
+      <button type="button" id="btnActualizar">Actualizar</button>
+      <button type="button" id="btnCsv">Descargar CSV</button>
+      <a class="boton ancho" href="?tarjeta">Tarjeta para WhatsApp</a>
+    </div>
+  </div>
+  <p style="text-align:center;margin-top:24px"><a href="./" style="color:var(--gris)">Volver a la invitación</a></p>
+</div>
+
+<!-- =================== TARJETA (?tarjeta) =================== -->
+<div id="vistaTarjeta" class="oculto">
+  <h2 style="margin-top:10px">Tarjeta para <em>WhatsApp</em></h2>
+  <p class="bajada">Se arma con los mismos datos de la invitación. Si cambias la hora, esta imagen también cambia.</p>
+  <canvas class="tarjeta" id="lienzo" width="1080" height="1350"></canvas>
+  <div class="botones">
+    <button type="button" class="primario" id="btnCompartirImg">Compartir imagen</button>
+    <button type="button" id="btnDescargarImg">Descargar imagen</button>
+  </div>
+  <p style="text-align:center;margin-top:24px"><a href="./" style="color:var(--gris)">Volver a la invitación</a></p>
+</div>
+
+</main>
+<div id="aviso" class="oculto" role="status"></div>
+
+<script>
+'use strict';
+/* =====================================================================
+   Fin de gira 2026 · Invitación a la fiesta de fin de año de Lucía & Co.
+   Versión 1.0 (dic 2026)
+
+   >>> LO ÚNICO QUE NORMALMENTE CAMBIAS ESTÁ EN CONFIG <<<
+   ===================================================================== */
+const CONFIG = {
+  FECHA: '2026-12-18',          // año-mes-día
+  HORA: '8:00',
+  JORNADA: '',                  // ← HORA POR CONFIRMAR: escribe 'a. m.' o 'p. m.' cuando la jefe confirme
+  DURACION_HORAS: 5,            // solo para el evento del calendario
+  LUGAR: 'Garage 56',
+  DIRECCION: 'Vía Las Palmas – Aeropuerto, sector El Cebadero (Envigado)',
+  LAT: 6.17355,
+  LNG: -75.4918456,
+  MAPS_URL: 'https://www.google.com/maps/place/Garage+56+Medellin/@6.17355,-75.4918456,17z',
+  MAX_ACOMPANANTES: 1,          // 0 = sin acompañantes
+  API_URL: '',                  // ← pega aquí la dirección /exec del Apps Script (mientras esté vacía, la app funciona en modo prueba)
+  VERSION: '1.0'
+};
+
+/* ---------------- utilidades ---------------- */
+const $ = id => document.getElementById(id);
+const CLAVE_RSVP = 'fiesta2026_rsvp';
+const CLAVE_ID = 'fiesta2026_id';
+let ocupado = false;
+
+function aviso(msg, ms = 3200) {
+  const a = $('aviso'); a.textContent = msg; a.classList.remove('oculto');
+  clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.add('oculto'), ms);
+}
+function leerLocal(clave) { try { return JSON.parse(localStorage.getItem(clave) || 'null'); } catch (e) { return null; } }
+function guardarLocal(clave, valor) {
+  try { localStorage.setItem(clave, JSON.stringify(valor)); return true; }
+  catch (e) { aviso('No se pudo guardar en este celular. Toma pantallazo de tu respuesta.'); return false; }
+}
+function idDispositivo() {
+  let id = null;
+  try { id = localStorage.getItem(CLAVE_ID); } catch (e) {}
+  if (!id) {
+    id = 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    try { localStorage.setItem(CLAVE_ID, id); } catch (e) {}
+  }
+  return id;
+}
+function ahoraTexto() {
+  const d = new Date(), p = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+}
+function horaConfirmada() { return !!CONFIG.JORNADA; }
+function horaTexto() { return horaConfirmada() ? `${CONFIG.HORA} ${CONFIG.JORNADA}` : CONFIG.HORA; }
+/* Hora de inicio en formato 24 h, o null si aún no está confirmada */
+function hora24() {
+  if (!horaConfirmada()) return null;
+  let [h, m] = CONFIG.HORA.split(':').map(Number);
+  const pm = /p/i.test(CONFIG.JORNADA);
+  if (pm && h < 12) h += 12;
+  if (!pm && h === 12) h = 0;
+  return { h, m: m || 0 };
+}
+function fechaInicio() {
+  const t = hora24(), p = n => String(n).padStart(2, '0');
+  return new Date(`${CONFIG.FECHA}T${t ? p(t.h) + ':' + p(t.m) : '00:00'}:00-05:00`);
+}
+
+/* ---------------- textos de la invitación ---------------- */
+function pintarDatos() {
+  $('txtHora').innerHTML = horaConfirmada()
+    ? `${CONFIG.HORA}<small>${CONFIG.JORNADA}</small>`
+    : `${CONFIG.HORA}<small><span class="pendiente">hora por confirmar</span></small>`;
+  $('txtLugar').textContent = CONFIG.LUGAR;
+  $('txtLugarMapa').textContent = CONFIG.LUGAR;
+  $('txtDir').textContent = CONFIG.DIRECCION;
+  $('txtDir2').textContent = `${CONFIG.LUGAR} · ${CONFIG.DIRECCION}`;
+  $('btnMaps').href = CONFIG.MAPS_URL;
+  $('btnWaze').href = `https://waze.com/ul?ll=${CONFIG.LAT},${CONFIG.LNG}&navigate=yes`;
+  $('btnCalendario').classList.toggle('oculto', !horaConfirmada());
+  const max = Math.max(0, CONFIG.MAX_ACOMPANANTES | 0);
+  const sel = $('fAcomp'); sel.innerHTML = '';
+  for (let i = 0; i <= max; i++) {
+    const o = document.createElement('option'); o.value = i;
+    o.textContent = i === 0 ? 'Voy solo / sola' : (i === 1 ? 'Sí, 1 acompañante' : `Sí, ${i} acompañantes`);
+    sel.appendChild(o);
+  }
+  $('grupoAcomp').classList.toggle('oculto', max === 0);
+}
+
+/* Mapa: se carga cuando el bloque aparece en pantalla, para no gastar datos */
+function prepararMapa() {
+  const cont = $('mapa');
+  const cargar = () => {
+    if (cont.dataset.listo) return; cont.dataset.listo = '1';
+    const f = document.createElement('iframe');
+    f.title = `Mapa de ${CONFIG.LUGAR}`; f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade';
+    f.src = `https://maps.google.com/maps?q=${CONFIG.LAT},${CONFIG.LNG}&z=15&output=embed`;
+    cont.appendChild(f);
+  };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { cargar(); io.disconnect(); } }, { rootMargin: '200px' });
+    io.observe(cont);
+  } else cargar();
+}
+
+/* ---------------- cuenta regresiva ---------------- */
+function tic() {
+  const meta = fechaInicio().getTime();
+  let ms = meta - Date.now();
+  const p = n => String(n).padStart(2, '0');
+  if (ms <= 0) {
+    ['cDias', 'cHoras', 'cMin', 'cSeg'].forEach(id => $(id).textContent = '00');
+    $('cuentaNota').textContent = '¡Es hoy! Nos vemos en ' + CONFIG.LUGAR + '.';
+    return;
+  }
+  const d = Math.floor(ms / 864e5); ms -= d * 864e5;
+  const h = Math.floor(ms / 36e5); ms -= h * 36e5;
+  const m = Math.floor(ms / 6e4); ms -= m * 6e4;
+  const s = Math.floor(ms / 1e3);
+  $('cDias').textContent = p(d); $('cHoras').textContent = p(h); $('cMin').textContent = p(m); $('cSeg').textContent = p(s);
+  $('cuentaNota').textContent = horaConfirmada() ? 'para que arranque la fiesta' : 'para el viernes (la cuenta se ajusta cuando confirmemos la hora)';
+}
+
+/* ---------------- calendario (.ics) ---------------- */
+function descargarCalendario() {
+  if (!horaConfirmada()) return;
+  const ini = fechaInicio(), fin = new Date(ini.getTime() + CONFIG.DURACION_HORAS * 36e5);
+  const f = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const ics = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Lucia y Co//Fiesta 2026//ES', 'BEGIN:VEVENT',
+    'UID:fiesta-lucia-co-2026@luciayco', 'DTSTAMP:' + f(new Date()), 'DTSTART:' + f(ini), 'DTEND:' + f(fin),
+    'SUMMARY:Fiesta de fin de año Lucía & Co.', 'LOCATION:' + CONFIG.LUGAR + '\\, ' + CONFIG.DIRECCION.replace(/,/g, '\\,'),
+    'GEO:' + CONFIG.LAT + ';' + CONFIG.LNG, 'END:VEVENT', 'END:VCALENDAR'
+  ].join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+  a.download = 'fiesta-lucia-co.ics'; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+
+/* ---------------- conexión con el Apps Script ---------------- */
+function jsonp(params) {
+  return new Promise((ok, mal) => {
+    const cb = 'cb' + Date.now() + Math.floor(Math.random() * 1e4);
+    const s = document.createElement('script');
+    const limpiar = () => { delete window[cb]; s.remove(); clearTimeout(t); };
+    const t = setTimeout(() => { limpiar(); mal(new Error('Sin respuesta')); }, 15000);
+    window[cb] = r => { limpiar(); ok(r); };
+    s.onerror = () => { limpiar(); mal(new Error('Sin conexión')); };
+    s.src = CONFIG.API_URL + '?' + new URLSearchParams({ ...params, callback: cb }).toString();
+    document.head.appendChild(s);
+  });
+}
+async function llamarApi(datos) {
+  try {
+    const r = await fetch(CONFIG.API_URL, { method: 'POST', body: JSON.stringify(datos) }); // text/plain: sin preflight
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return await r.json();
+  } catch (e) {
+    // Respaldo si el navegador bloquea la respuesta (CORS)
+    return await jsonp({ accion: datos.accion, datos: JSON.stringify(datos) });
+  }
+}
+
+/* ---------------- confirmación de asistencia ---------------- */
+function mostrarConfirmado(r) {
+  $('bloqueForm').classList.add('oculto');
+  $('bloqueConfirmado').classList.remove('oculto');
+  const va = r.asiste === 'Sí';
+  $('confTitulo').innerHTML = va ? 'Pase <em>confirmado</em>' : 'Te vamos a <em>extrañar</em>';
+  $('confBajada').textContent = va ? 'Toma pantallazo de tu pase si quieres. Nos vemos en ' + CONFIG.LUGAR + '.' : 'Gracias por avisar. Si te cuadra al final, cambia tu respuesta aquí mismo.';
+  $('confNombre').textContent = r.nombre;
+  const acomp = Number(r.acompanantes) || 0;
+  $('confDetalle').textContent = va ? (acomp ? `Con ${acomp} acompañante${acomp > 1 ? 's' : ''}` : 'Pase individual') + (r.cancion ? ` · Pidió: ${r.cancion}` : '') : 'No asiste';
+  $('confHora').textContent = horaConfirmada() ? horaTexto() : CONFIG.HORA + ' (por confirmar)';
+  $('confTalon').textContent = va ? `Admite ${1 + acomp}` : 'Sin pase';
+  const sello = $('confSello'); sello.textContent = va ? 'Confirmado' : 'No asiste'; sello.classList.toggle('ok', va);
+  pintarEstadoEnvio(r);
+}
+function pintarEstadoEnvio(r) {
+  const e = $('estadoEnvio');
+  e.classList.remove('alerta');
+  if (!CONFIG.API_URL) { e.textContent = 'Modo prueba: la respuesta quedó solo en este celular.'; e.classList.add('alerta'); }
+  else if (r.enviado) e.textContent = 'Respuesta recibida por la organización ✓';
+  else { e.textContent = 'Sin señal: tu respuesta está guardada y se enviará sola cuando haya conexión.'; e.classList.add('alerta'); }
+}
+async function sincronizar() {
+  const r = leerLocal(CLAVE_RSVP);
+  if (!r || r.enviado || !CONFIG.API_URL || !navigator.onLine) return;
+  try {
+    const res = await llamarApi({ accion: 'rsvp', id: r.id, nombre: r.nombre, asiste: r.asiste, acompanantes: r.acompanantes, cancion: r.cancion, actualizado: r.actualizado, web: r.web || '' });
+    if (res && res.ok) { r.enviado = true; guardarLocal(CLAVE_RSVP, r); }
+    else if (res && res.error) aviso('La organización no recibió tu respuesta: ' + res.error, 5000);
+  } catch (e) { /* se reintenta después */ }
+  pintarEstadoEnvio(leerLocal(CLAVE_RSVP) || r);
+}
+async function enviarFormulario(ev) {
+  ev.preventDefault();
+  if (ocupado) return;
+  ocupado = true; const btn = $('btnConfirmar'); btn.disabled = true; btn.textContent = 'Enviando…';
+  try {
+    const nombre = $('fNombre').value.trim().replace(/\s+/g, ' ');
+    if (nombre.length < 3) { aviso('Escribe tu nombre para el pase.'); $('fNombre').focus(); return; }
+    const asiste = document.querySelector('input[name=asiste]:checked').value;
+    const r = {
+      id: idDispositivo(), nombre, asiste,
+      acompanantes: asiste === 'Sí' ? Number($('fAcomp').value) || 0 : 0,
+      cancion: asiste === 'Sí' ? $('fCancion').value.trim() : '',
+      web: $('fWeb').value, actualizado: ahoraTexto(), enviado: false
+    };
+    guardarLocal(CLAVE_RSVP, r);
+    mostrarConfirmado(r);
+    await sincronizar();
+    window.scrollTo({ top: $('bloqueConfirmado').offsetTop - 20, behavior: 'smooth' });
+  } catch (e) {
+    aviso('Algo falló al guardar. Intenta otra vez.');
+  } finally {
+    ocupado = false; btn.disabled = false; btn.textContent = 'Confirmar mi pase';
+  }
+}
+function cambiarRespuesta() {
+  const r = leerLocal(CLAVE_RSVP);
+  if (r) {
+    $('fNombre').value = r.nombre || '';
+    (r.asiste === 'No' ? $('aNo') : $('aSi')).checked = true;
+    $('fAcomp').value = String(r.acompanantes || 0);
+    $('fCancion').value = r.cancion || '';
+  }
+  alternarAsiste();
+  $('bloqueConfirmado').classList.add('oculto');
+  $('bloqueForm').classList.remove('oculto');
+  $('fNombre').focus();
+}
+function alternarAsiste() {
+  const va = $('aSi').checked;
+  $('grupoAcomp').classList.toggle('oculto', !va || CONFIG.MAX_ACOMPANANTES <= 0);
+  $('grupoCancion').classList.toggle('oculto', !va);
+}
+
+/* ---------------- compartir ---------------- */
+function urlInvitacion() { return location.origin + location.pathname; }
+async function compartir() {
+  const datos = { title: 'Fin de gira 2026 · Lucía & Co.', text: 'Fiesta de fin de año de Lucía & Co. Confirma tu asistencia aquí:', url: urlInvitacion() };
+  try {
+    if (navigator.share) await navigator.share(datos);
+    else { await navigator.clipboard.writeText(datos.url); aviso('Link copiado.'); }
+  } catch (e) { if (e && e.name !== 'AbortError') aviso('No se pudo compartir. Copia el link de la barra de direcciones.'); }
+}
+
+/* ---------------- administración (?admin) ---------------- */
+let ultimaLista = [];
+async function verLista() {
+  if (ocupado) return;
+  if (!CONFIG.API_URL) { aviso('Primero pega la dirección del Apps Script en CONFIG.API_URL.', 4500); return; }
+  const clave = $('aClave').value.trim() || sessionStorage.getItem('fiesta_clave') || '';
+  if (!clave) { aviso('Escribe la clave.'); return; }
+  ocupado = true; $('btnVerLista').disabled = true; $('btnActualizar').disabled = true;
+  try {
+    const res = await llamarApi({ accion: 'lista', clave });
+    if (!res || !res.ok) { aviso(res && res.error ? res.error : 'No se pudo leer la lista.'); return; }
+    try { sessionStorage.setItem('fiesta_clave', clave); } catch (e) {}
+    ultimaLista = res.invitados || [];
+    pintarLista(ultimaLista);
+  } catch (e) {
+    aviso('Sin conexión con la hoja. Intenta de nuevo.');
+  } finally {
+    ocupado = false; $('btnVerLista').disabled = false; $('btnActualizar').disabled = false;
+  }
+}
+function pintarLista(lista) {
+  $('adminLogin').classList.add('oculto'); $('adminDatos').classList.remove('oculto');
+  const van = lista.filter(x => x.asiste === 'Sí');
+  $('nVan').textContent = van.length;
+  $('nPersonas').textContent = van.reduce((s, x) => s + 1 + (Number(x.acompanantes) || 0), 0);
+  $('nNoVan').textContent = lista.length - van.length;
+  const cont = $('listaInvitados'); cont.innerHTML = '';
+  if (!lista.length) cont.innerHTML = '<p class="bajada">Todavía nadie ha confirmado.</p>';
+  lista.slice().sort((a, b) => (a.nombre || '').localeCompare(b.nombre || '', 'es')).forEach(x => {
+    const d = document.createElement('div'); d.className = 'invitado';
+    const b = document.createElement('b'); b.textContent = x.nombre;
+    const c = document.createElement('span'); c.className = 'chip ' + (x.asiste === 'Sí' ? 'si' : 'no'); c.textContent = x.asiste === 'Sí' ? 'Va' : 'No va';
+    const det = document.createElement('div'); det.className = 'det';
+    det.textContent = (x.asiste === 'Sí' ? `${1 + (Number(x.acompanantes) || 0)} persona(s)` : '') + (x.cancion ? ` · ${x.cancion}` : '') + ` · ${x.actualizado || ''}`;
+    d.append(b, c, det); cont.appendChild(d);
+  });
+  const ol = $('listaCanciones'); ol.innerHTML = '';
+  const canciones = van.map(x => x.cancion).filter(Boolean);
+  if (!canciones.length) ol.innerHTML = '<li class="bajada">Nadie ha pedido canciones todavía.</li>';
+  canciones.forEach(t => { const li = document.createElement('li'); li.textContent = t; ol.appendChild(li); });
+}
+function descargarCsv() {
+  const cols = ['nombre', 'asiste', 'acompanantes', 'cancion', 'actualizado'];
+  const esc = v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+  const csv = '﻿' + [cols.join(';')].concat(ultimaLista.map(x => cols.map(c => esc(x[c])).join(';'))).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'invitados-fiesta-2026.csv'; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+
+/* =====================================================================
+   TARJETA GRÁFICA (1080 × 1350). La misma función dibuja la tarjeta en el
+   celular (?tarjeta) y la usa el script que genera el PNG en el PC.
+   ===================================================================== */
+// TARJETA-INICIO
+function dibujarTarjeta(ctx, W, H, cfg, logo) {
+  const AMARILLO = '#e3a21a', BLANCO = '#f4f2ed', GRIS = '#a19e97';
+  // Números pseudoaleatorios fijos para que la textura salga igual siempre
+  let semilla = 56;
+  const azar = () => { semilla = (semilla * 16807) % 2147483647; return semilla / 2147483647; };
+
+  // Fondo negro con luz de escenario
+  ctx.fillStyle = '#0a0a0a'; ctx.fillRect(0, 0, W, H);
+  let g = ctx.createRadialGradient(W / 2, -120, 40, W / 2, -120, 900);
+  g.addColorStop(0, 'rgba(255,255,255,0.20)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // Grano
+  for (let i = 0; i < 9000; i++) {
+    ctx.fillStyle = `rgba(255,255,255,${(azar() * 0.07).toFixed(3)})`;
+    ctx.fillRect(azar() * W, azar() * H, 2, 2);
+  }
+
+  // Logo en neón
+  const lw = 600, lh = logo ? lw * logo.height / logo.width : 210, lx = (W - lw) / 2, ly = 70;
+  if (logo) {
+    ctx.save();
+    [[46, 'rgba(227,162,26,0.55)'], [22, 'rgba(255,255,255,0.65)'], [8, 'rgba(255,255,255,0.9)'], [0, 'rgba(0,0,0,0)']].forEach(([blur, color]) => {
+      ctx.shadowBlur = blur; ctx.shadowColor = color; ctx.drawImage(logo, lx, ly, lw, lh);
+    });
+    ctx.restore();
+  }
+
+  // "PRESENTA"
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = GRIS; ctx.font = '600 26px Inter, Helvetica, Arial, sans-serif';
+  espaciado(ctx, 'P R E S E N T A', W / 2, ly + lh + 48);
+
+  // FIN DE GIRA
+  ctx.fillStyle = BLANCO;
+  ctx.font = '280px Bebas';
+  ctx.save(); ctx.shadowBlur = 4; ctx.shadowColor = 'rgba(255,255,255,0.6)';
+  ctx.fillText('FIN DE GIRA', W / 2, ly + lh + 302);
+  ctx.restore();
+
+  // Subtítulo a mano, amarillo e inclinado
+  ctx.save();
+  ctx.translate(W / 2, ly + lh + 384); ctx.rotate(-0.06);
+  ctx.fillStyle = AMARILLO; ctx.font = '64px Marker';
+  ctx.fillText('Fiesta de fin de año 2026', 0, 0);
+  ctx.restore();
+
+  // Pase (tiquete blanco)
+  const px = 80, pw = W - 160, py = ly + lh + 436, ph = 320, talon = 120, r = 24;
+  ctx.fillStyle = BLANCO;
+  redondeado(ctx, px, py, pw, ph, r); ctx.fill();
+  // muescas del troquel
+  ctx.fillStyle = '#0a0a0a';
+  const xt = px + pw - talon;
+  ctx.beginPath(); ctx.arc(xt, py, 18, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(xt, py + ph, 18, 0, Math.PI * 2); ctx.fill();
+  // línea punteada
+  ctx.strokeStyle = '#bdbab3'; ctx.lineWidth = 3; ctx.setLineDash([12, 10]);
+  ctx.beginPath(); ctx.moveTo(xt, py + 26); ctx.lineTo(xt, py + ph - 26); ctx.stroke(); ctx.setLineDash([]);
+  // código de barras del talón
+  ctx.fillStyle = '#111';
+  let yb = py + 40; const anchos = [3, 2, 5, 2, 3, 6, 2, 4, 2, 3, 5, 2, 2, 4, 3, 6, 2, 3, 2, 5, 3, 2, 4, 2, 6, 3, 2];
+  for (let i = 0; yb < py + 200 && i < 200; i++) { const a = anchos[i % anchos.length]; if (i % 2 === 0) ctx.fillRect(xt + 32, yb, 56, a); yb += a + 2; }
+  ctx.save(); ctx.translate(xt + talon / 2, py + 262); ctx.rotate(-Math.PI / 2);
+  ctx.font = '34px Bebas'; ctx.textAlign = 'center'; ctx.fillText('ADMITE 1', 0, 12); ctx.restore();
+
+  // Textos del pase
+  const cx = px + 40, gris2 = '#6b6862';
+  ctx.textAlign = 'left';
+  ctx.fillStyle = gris2; ctx.font = '600 22px Inter, Helvetica, Arial, sans-serif';
+  espaciado(ctx, 'P A S E   D E   A C C E S O', cx, py + 52, 'left');
+  const col2 = cx + 330;
+  ctx.fillStyle = '#111'; ctx.font = '92px Bebas';
+  ctx.fillText('VIERNES', cx, py + 140);
+  ctx.fillStyle = gris2; ctx.font = '44px Bebas'; ctx.fillText('18 DE DICIEMBRE', cx, py + 186);
+  ctx.fillStyle = '#111'; ctx.font = '92px Bebas';
+  ctx.fillText(cfg.HORA, col2, py + 140);
+  if (cfg.JORNADA) {
+    ctx.fillStyle = gris2; ctx.font = '44px Bebas'; ctx.fillText(cfg.JORNADA.toUpperCase(), col2, py + 186);
+  } else {
+    // etiqueta amarilla de pendiente
+    ctx.fillStyle = AMARILLO; redondeado(ctx, col2, py + 156, 300, 42, 21); ctx.fill();
+    ctx.fillStyle = '#111'; ctx.font = '700 24px Inter, Helvetica, Arial, sans-serif'; ctx.fillText('hora por confirmar', col2 + 22, py + 185);
+  }
+  ctx.fillStyle = '#111'; ctx.font = '96px Bebas';
+  ctx.fillText(String(cfg.LUGAR).toUpperCase(), cx, py + 274);
+  ctx.fillStyle = '#55524d'; ctx.font = '500 23px Inter, Helvetica, Arial, sans-serif';
+  ajustar(ctx, cfg.DIRECCION, cx, py + 302, pw - talon - 80);
+
+  // Cinta amarilla de obra, atravesada
+  ctx.save();
+  ctx.translate(W / 2, py + ph + 84); ctx.rotate(-0.05);
+  const cw = W + 200, ch = 74;
+  ctx.fillStyle = '#111'; ctx.fillRect(-cw / 2, -ch / 2, cw, ch);
+  ctx.save(); ctx.beginPath(); ctx.rect(-cw / 2, -ch / 2, cw, ch); ctx.clip();
+  ctx.fillStyle = AMARILLO;
+  for (let x = -cw / 2 - ch; x < cw / 2 + ch; x += 40) { ctx.beginPath(); ctx.moveTo(x, -ch / 2); ctx.lineTo(x + 20, -ch / 2); ctx.lineTo(x + 20 - ch, ch / 2); ctx.lineTo(x - ch, ch / 2); ctx.closePath(); ctx.fill(); }
+  ctx.restore();
+  ctx.fillStyle = AMARILLO; ctx.fillRect(-cw / 2, -ch / 2 + 10, cw, ch - 20);
+  ctx.fillStyle = '#111'; ctx.font = '40px Bebas'; ctx.textAlign = 'center';
+  ctx.fillText('ACCESO TOTAL  ·  EQUIPO LUCÍA & CO.  ·  ACCESO TOTAL  ·  EQUIPO LUCÍA & CO.', 0, 14);
+  ctx.restore();
+
+  // Llamado a confirmar
+  ctx.textAlign = 'center';
+  ctx.fillStyle = BLANCO; ctx.font = '58px Bebas';
+  ctx.fillText('CONFIRMA TU ASISTENCIA EN EL LINK', W / 2, H - 98);
+  ctx.fillStyle = GRIS; ctx.font = '500 26px Inter, Helvetica, Arial, sans-serif';
+  ctx.fillText('Un año entero supervisando obra. Ahora le subimos el volumen.', W / 2, H - 50);
+
+  function redondeado(c, x, y, w, h, rr) {
+    c.beginPath(); c.moveTo(x + rr, y); c.lineTo(x + w - rr, y); c.quadraticCurveTo(x + w, y, x + w, y + rr);
+    c.lineTo(x + w, y + h - rr); c.quadraticCurveTo(x + w, y + h, x + w - rr, y + h); c.lineTo(x + rr, y + h);
+    c.quadraticCurveTo(x, y + h, x, y + h - rr); c.lineTo(x, y + rr); c.quadraticCurveTo(x, y, x + rr, y); c.closePath();
+  }
+  function espaciado(c, t, x, y) { c.fillText(t, x, y); }
+  function ajustar(c, t, x, y, maxW) {
+    let tam = 23;
+    while (c.measureText(t).width > maxW && tam > 15) { tam--; c.font = `500 ${tam}px Inter, Helvetica, Arial, sans-serif`; }
+    c.fillText(t, x, y);
+  }
+}
+// TARJETA-FIN
+
+async function prepararTarjeta() {
+  const lienzo = $('lienzo'), ctx = lienzo.getContext('2d');
+  try { await Promise.all([document.fonts.load('100px Bebas'), document.fonts.load('60px Marker')]); } catch (e) {}
+  const logo = new Image();
+  await new Promise(ok => { logo.onload = ok; logo.onerror = ok; logo.src = 'logo-blanco.png'; });
+  dibujarTarjeta(ctx, lienzo.width, lienzo.height, CONFIG, logo.naturalWidth ? logo : null);
+  const aBlob = () => new Promise((ok, mal) => lienzo.toBlob(b => b ? ok(b) : mal(new Error('sin imagen')), 'image/png'));
+  $('btnDescargarImg').onclick = async () => {
+    try {
+      const b = await aBlob(); const a = document.createElement('a');
+      a.href = URL.createObjectURL(b); a.download = 'tarjeta-fiesta-lucia-co.png'; document.body.appendChild(a); a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    } catch (e) { aviso('No se pudo crear la imagen. Mantén presionada la tarjeta y guárdala.'); }
+  };
+  $('btnCompartirImg').onclick = async () => {
+    try {
+      const b = await aBlob(); const f = new File([b], 'tarjeta-fiesta-lucia-co.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f], text: 'Confirma tu asistencia aquí: ' + urlInvitacion().replace(/\/?$/, '/') });
+      else aviso('Este navegador no comparte imágenes. Usa "Descargar imagen".');
+    } catch (e) { if (e && e.name !== 'AbortError') aviso('No se pudo compartir la imagen.'); }
+  };
+}
+
+/* ---------------- arranque ---------------- */
+function iniciar() {
+  const q = new URLSearchParams(location.search);
+  if (q.has('admin')) {
+    $('vistaInvitacion').classList.add('oculto'); $('vistaAdmin').classList.remove('oculto');
+    $('btnVerLista').onclick = verLista; $('btnActualizar').onclick = verLista; $('btnCsv').onclick = descargarCsv;
+    if (sessionStorage.getItem('fiesta_clave')) verLista();
+    return;
+  }
+  if (q.has('tarjeta')) {
+    $('vistaInvitacion').classList.add('oculto'); $('vistaTarjeta').classList.remove('oculto');
+    prepararTarjeta();
+    return;
+  }
+  pintarDatos();
+  prepararMapa();
+  tic(); setInterval(tic, 1000);
+  $('formRsvp').addEventListener('submit', enviarFormulario);
+  document.querySelectorAll('input[name=asiste]').forEach(i => i.addEventListener('change', alternarAsiste));
+  $('btnCambiar').onclick = cambiarRespuesta;
+  $('btnCompartir').onclick = compartir;
+  $('btnCalendario').onclick = descargarCalendario;
+  const r = leerLocal(CLAVE_RSVP);
+  if (r) { mostrarConfirmado(r); sincronizar(); }
+  window.addEventListener('online', sincronizar);
+}
+iniciar();
+
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+# Fin de gira 2026 · Invitación Lucía & Co.
+
+Invitación digital para la fiesta de fin de año de Lucía & Co. (viernes 18 de diciembre de 2026, Garage 56).
+Estilo cartel de rock: logo en neón, pase de acceso, cinta de obra, cuenta regresiva, mapa y confirmación de asistencia.
+
+Link (cuando actives GitHub Pages): `https://snarvaezv.github.io/fiesta-lucia-2026/`
+
+## Qué tiene
+- **Invitación**: fecha, hora, lugar, cuenta regresiva, mapa (Google Maps y Waze) y botón para agregar al calendario (aparece cuando la hora esté confirmada).
+- **Confirmación**: nombre, si va o no, acompañante y la canción que no puede faltar. Se guarda primero en el celular del invitado; si no hay señal se envía sola después. Si la persona cambia de planes, entra al mismo link y cambia su respuesta (se actualiza su misma fila, no se duplica).
+- **Lista de invitados**: `…/fiesta-lucia-2026/?admin` → pides la clave → cifras (confirmados, personas en total, no van), lista, "playlist de la noche" y descarga en CSV.
+- **Tarjeta para WhatsApp**: `…/fiesta-lucia-2026/?tarjeta` → dibuja la tarjeta con los datos de CONFIG y deja compartirla o descargarla desde el iPhone.
+
+## Cambiar la hora (lo único pendiente)
+En `index.html`, dentro de `CONFIG`:
+```js
+JORNADA: '',   // ← escribe 'a. m.' o 'p. m.'
+```
+Con eso se actualizan la invitación, la cuenta regresiva, el botón de calendario y la tarjeta de `?tarjeta`.
+Luego reemplaza `tarjeta-whatsapp.png` por la versión con la hora (es la imagen que WhatsApp muestra al pegar el link) y sube `VERSION` en `sw.js`.
+
+## Publicar
+1. Crea el repo público `fiesta-lucia-2026` en GitHub y sube todos los archivos **menos** la carpeta `apps-script/` (ese código va en Google).
+2. Settings → Pages → Branch `main` / carpeta raíz → Save.
+3. Backend: sigue los pasos que están al inicio de `apps-script/Code.gs` y pega la dirección `/exec` en `CONFIG.API_URL`.
+4. Mientras `API_URL` esté vacío, la app funciona en **modo prueba**: guarda la respuesta solo en ese celular y lo avisa en pantalla.
+
+## Instalar en el iPhone (opcional)
+Safari → abre el link → Compartir → Agregar a inicio.
+
+## Licencias
+- Bebas Neue (Dharma Type) · SIL Open Font License 1.1 · `fonts/OFL-BebasNeue.txt`
+- Permanent Marker (Font Diner) · Apache 2.0 · `fonts/LICENSE-PermanentMarker.txt`
+- Logo: propiedad de Lucía & Co.
